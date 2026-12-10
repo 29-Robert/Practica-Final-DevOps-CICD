@@ -46,3 +46,12 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: trebors/practica-final-devops-cicd:latest
+
+
+      - name: Desplegar en Render
+        if: success()
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          curl --fail --silent --show-error "$RENDER_DEPLOY_HOOK_URL"
+
